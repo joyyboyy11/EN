@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entre Nous — Le jeu des amoureux</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button class="theme" id="theme" type="button" aria-label="Changer le thème">◐</button>
+<main>
+  <!-- ÉCRAN D’ACCUEIL -->
+  <section id="setup">
+    <div class="heart" aria-hidden="true">♥</div>
+    <h1>ENTRE NOUS</h1>
+    <p class="sub">Le jeu des amoureux — 45 cartes pour se parler, se regarder, se toucher… et se retrouver.</p>
+    <div class="panel">
+      <h2>Les joueurs</h2>
+      <label class="f">Premier joueur<input type="text" id="p1" placeholder="Ton prénom" maxlength="20" autocomplete="off"></label>
+      <label class="f">Deuxième joueur<input type="text" id="p2" placeholder="Son prénom" maxlength="20" autocomplete="off"></label>
+    </div>
+    <div class="panel">
+      <h2>Les familles de cartes</h2>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="panel">
+      <h2>Règles</h2>
+      <ol class="rules">
+        <li>À tour de rôle, on tire une carte et on la lit à voix haute.</li>
+        <li>On joue la carte ensemble : il n’y a ni bonne ni mauvaise réponse.</li>
+        <li>Chaque carte est une invitation, jamais une obligation : « Autre carte » est toujours permis.</li>
+        <li>Le jeu s’arrête quand l’envie s’arrête.</li>
+      </ol>
+    </div>
+    <button class="btn" id="start" type="button">Commencer le jeu</button>
+    <p class="tiny">Pour deux adultes consentants. Mettez de la musique douce, éloignez les téléphones.</p>
+  </section>
+
+  <!-- ÉCRAN DE JEU -->
+  <section id="game" class="hidden">
+    <p class="turn" id="turn"></p>
+    <p class="count" id="count"></p>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="stage">
+      <button class="stack" id="stack" type="button" aria-label="Tirer une carte">
+        <div class="card" id="card">
+          <div class="face back"><span>♥</span><small>ENTRE NOUS</small></div>
+          <div class="face front" id="front"></div>
+        </div>
+      </button>
+    </div>
+    <p class="hint" id="hint" aria-live="polite">Touche la carte pour la tirer</p>
+    <div class="actions">
+      <button class="btn" id="done" type="button" disabled>C’est fait ✓</button>
+      <button class="btn alt" id="skip" type="button" disabled>Autre carte</button>
+    </div>
+    <details class="hist" id="histBox"><summary>Cartes déjà jouées</summary><ol id="hist"></ol></details>
+    <button class="btn alt" id="reset" type="button">Recommencer</button>
+  </section>
+
+  <!-- FIN -->
+  <section id="end" class="hidden">
+    <div class="heart" aria-hidden="true">♥</div>
+    <h1>Fin de la pile</h1>
+    <p class="sub" id="endTxt"></p>
+    <button class="btn" id="again" type="button">Rejouer</button>
+    <button class="btn alt" id="home" type="button">Changer les réglages</button>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
